@@ -1,123 +1,146 @@
-📊 Customer Churn Prediction Using Machine Learning
-A machine learning project that predicts whether a telecom customer is likely to churn. This helps businesses identify at-risk customers and take proactive retention measures.
+# 📊 Customer Churn Prediction System
 
-🚀 Overview
-Customer churn is a major challenge in the telecom industry. Acquiring new customers is more expensive than retaining existing ones.
-This project uses the Telco Customer Churn dataset to build a predictive model that classifies customers as likely to churn or not.
-The system includes:
+## 🚀 Overview
+Customer churn is a major challenge in the telecom industry, where retaining customers is far more cost-effective than acquiring new ones.
 
+This project delivers an **end-to-end Machine Learning solution** to predict customer churn using the **Telco Customer Churn dataset**.  
+By leveraging a **CatBoost Classifier**, the system identifies customers likely to leave, enabling proactive retention strategies.
 
-Data preprocessing & feature engineering
+---
 
+## ✨ Key Features
+- 🔮 **Predictive Modeling**  
+  High-recall classification to identify potential churners.
 
-Model training using CatBoost
+- ⚡ **REST API**  
+  Fast and scalable backend using **FastAPI**.
 
+- 🖥 **Interactive UI**  
+  User-friendly dashboard built with **Streamlit**.
 
-Backend API using FastAPI
+- 📊 **Feature Importance**  
+  Understand key factors influencing churn.
 
+---
 
-Frontend interface using Streamlit
+## 🧠 Model Performance
 
+| Metric                  | Value |
+|------------------------|------|
+| Recall (Churn Class)   | 88%  |
+| Accuracy               | 71%  |
+| Precision              | 47%  |
 
+> ⚠️ **Note:**  
+> The model is optimized for **Recall**, prioritizing the identification of churners.  
+> Missing a churner (False Negative) is more costly than incorrectly flagging a loyal customer (False Positive).
 
-🧠 Model Details
+---
 
+## 📂 Project Structure
 
-Algorithm: CatBoost Classifier
+```
+churn-prediction/
+│
+├── backend/
+│   ├── main.py          # FastAPI application
+│   └── model.cbm        # Pre-trained CatBoost model
+│
+├── frontend/
+│   └── app.py           # Streamlit interface
+│
+├── data/
+│   └── WA_Fn-UseC_-Telco-Customer-Churn.csv
+│
+├── notebooks/
+│   └── churn_model.ipynb # Data Analysis & Model Training
+│
+├── requirements.txt      # Project dependencies
+└── README.md
+```
 
+---
 
-Accuracy: ~71%
+## 🛠 Tech Stack
 
+- **Language:** Python  
+- **Data Science:** Pandas, NumPy, Scikit-learn  
+- **Machine Learning:** CatBoost  
+- **Backend:** FastAPI (Uvicorn)  
+- **Frontend:** Streamlit  
 
-Recall (Churn class): ~88%
+---
 
+## ⚙️ Installation & Setup
 
-Goal: Maximize recall to identify high-risk customers
+### 1. Clone the Repository
+```bash
+git clone https://github.com/your-username/churn-prediction.git
+cd churn-prediction
+```
 
-
-
-📂 Project Structure
-churn-prediction/│├── backend/│   ├── main.py│   ├── model.cbm│├── frontend/│   ├── app.py│├── data/│   ├── WA_Fn-UseC_-Telco-Customer-Churn.csv│├── notebooks/│   ├── churn_model.ipynb│├── requirements.txt└── README.md
-
-⚙️ Installation
-1. Clone the repository
-git clone https://github.com/your-username/churn-prediction.gitcd churn-prediction
-2. Install dependencies
+### 2. Install Dependencies
+```bash
 pip install -r requirements.txt
+```
 
-▶️ Running the Project
-Start Backend (FastAPI)
-cd backenduvicorn main:app --reload
-Backend will run at:
-http://127.0.0.1:8000
+### 3. Run the Backend (FastAPI)
+```bash
+cd backend
+uvicorn main:app --reload
+```
 
-Start Frontend (Streamlit)
-cd frontendstreamlit run app.py
+API will be available at: http://127.0.0.1:8000
 
-🔮 Example Prediction Input
-{  "tenure": 5,  "MonthlyCharges": 80,  "Contract": "Month-to-month",  "InternetService": "Fiber optic",  "TechSupport": "No"}
+---
 
-📊 Features Used
+### 4. Run the Frontend (Streamlit)
+Open a new terminal:
 
+```bash
+cd frontend
+streamlit run app.py
+```
 
-Tenure
+UI will be available at: http://localhost:8501
 
+---
 
-Monthly Charges
+## 🔮 API Usage
 
+### Endpoint
+```
+POST /predict
+```
 
-Contract Type
+### Example Request
+```json
+{
+  "tenure": 5,
+  "MonthlyCharges": 80,
+  "Contract": "Month-to-month",
+  "InternetService": "Fiber optic",
+  "TechSupport": "No",
+  "PaymentMethod": "Electronic check",
+  "OnlineSecurity": "No",
+  "SeniorCitizen": 0,
+  "Dependents": "No"
+}
+```
 
+---
 
-Internet Service
+## 👩‍💻 Authors
 
+- **Tummanapalli Keerthi** — BVRIT Hyderabad  
+- **Gangumolu Kalyani** — BVRIT Hyderabad  
 
-Tech Support
+---
 
+## ⭐ Support
 
-Payment Method
+If you found this project helpful:
 
-
-Online Security
-
-
-Senior Citizen
-
-
-Dependents
-
-
-
-📈 Results
-MetricValueAccuracy71%Recall88%Precision47%
-High recall ensures that most churn-prone customers are correctly identified.
-
-🛠 Tech Stack
-
-
-Python
-
-
-Pandas / NumPy
-
-
-CatBoost
-
-
-FastAPI
-
-
-Streamlit
-
-
-
-
-👩‍💻 Author
-Tummanapalli Keerthi
-B.Tech CSE — BVRIT Hyderabad
-Gangumolu Kalyani
-B,tech CSE - BVRIT Hyderabad
-
-
-⭐ Support
-If you found this project useful, consider giving it a ⭐ on GitHub!
+- ⭐ Star the repository  
+- 🍴 Fork it  
+- 🤝 Contribute  
