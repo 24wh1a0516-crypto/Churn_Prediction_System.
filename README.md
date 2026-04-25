@@ -49,6 +49,10 @@ churn-prediction/
 ├── frontend/
 │   └── app.py           # Streamlit interface
 │
+├── models/
+│   └── churn_model.pkl           # Streamlit interface
+│   └── features.pkl           # Streamlit interface
+│
 ├── requirements.txt      # Project dependencies
 └── README.md
 ```
