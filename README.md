@@ -49,12 +49,6 @@ churn-prediction/
 ├── frontend/
 │   └── app.py           # Streamlit interface
 │
-├── data/
-│   └── WA_Fn-UseC_-Telco-Customer-Churn.csv
-│
-├── notebooks/
-│   └── churn_model.ipynb # Data Analysis & Model Training
-│
 ├── requirements.txt      # Project dependencies
 └── README.md
 ```
@@ -87,7 +81,7 @@ pip install -r requirements.txt
 ### 3. Run the Backend (FastAPI)
 ```bash
 cd backend
-uvicorn main:app --reload
+python -m uvicorn main:app --reload
 ```
 
 API will be available at: http://127.0.0.1:8000
@@ -99,7 +93,7 @@ Open a new terminal:
 
 ```bash
 cd frontend
-streamlit run app.py
+python -m streamlit run app.py   
 ```
 
 UI will be available at: http://localhost:8501
